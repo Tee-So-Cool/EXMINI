@@ -1,0 +1,81 @@
+<%- include("../partials/header", { title: "Packages" }) %>
+
+<main class="stack">
+  <section class="card">
+    <div class="section-header">
+      <h2>Search Packages</h2>
+      <a href="/packages/new" class="button-link">Create Package</a>
+    </div>
+
+    <form method="get" action="/packages" class="grid-form">
+      <label>
+        Package Name
+        <input type="text" name="packageName" value="<%= filters.packageName %>">
+      </label>
+
+      <label>
+        Amount
+        <input type="number" name="amount" value="<%= filters.amount %>">
+      </label>
+
+      <label>
+        Create Date
+        <input type="date" name="createDate" value="<%= filters.createDate %>">
+      </label>
+
+      <label>
+        Bubble Sort Amount
+        <select name="sort">
+          <option value="">No sorting</option>
+          <option value="asc" <%= filters.sort === "asc" ? "selected" : "" %>>Ascending</option>
+          <option value="desc" <%= filters.sort === "desc" ? "selected" : "" %>>Descending</option>
+        </select>
+      </label>
+
+      <div class="actions">
+        <button type="submit">Search</button>
+        <a href="/packages" class="secondary-link">Clear</a>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Results</h2>
+
+    <% if (packages.length === 0) { %>
+      <p>No packages found.</p>
+    <% } else { %>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Package Name</th>
+              <th>Amount</th>
+              <th>Create Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% packages.forEach((item) => { %>
+              <tr>
+                <td><%= item.package_id %></td>
+                <td><%= item.package_name %></td>
+                <td><%= item.amount %></td>
+                <td><%= new Date(item.create_date).toLocaleString() %></td>
+                <td class="row-actions">
+                  <a href="/packages/<%= item.package_id %>/edit" class="secondary-link">Edit</a>
+                  <form method="post" action="/packages/<%= item.package_id %>/delete" onsubmit="return confirm('Delete this package?');">
+                    <button type="submit" class="danger-button">Delete</button>
+                  </form>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </section>
+</main>
+
+<%- include("../partials/footer") %>

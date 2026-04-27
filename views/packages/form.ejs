@@ -1,0 +1,44 @@
+<%- include("../partials/header", { title: formTitle }) %>
+
+<main class="card">
+  <div class="section-header">
+    <h2><%= formTitle %></h2>
+    <a href="/packages" class="secondary-link">Back</a>
+  </div>
+
+  <form method="post" action="<%= action %>" class="stack">
+    <label>
+      Package Name
+      <input
+        type="text"
+        name="package_name"
+        value="<%= packageRecord ? packageRecord.package_name : '' %>"
+        required
+      >
+    </label>
+
+    <label>
+      Amount
+      <input
+        type="number"
+        name="amount"
+        value="<%= packageRecord ? packageRecord.amount : '' %>"
+        required
+      >
+    </label>
+
+    <label>
+      Create Date
+      <input
+        type="datetime-local"
+        name="create_date"
+        value="<%= packageRecord ? new Date(packageRecord.create_date).toISOString().slice(0, 16) : '' %>"
+        required
+      >
+    </label>
+
+    <button type="submit"><%= submitLabel %></button>
+  </form>
+</main>
+
+<%- include("../partials/footer") %>
